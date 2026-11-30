@@ -70,7 +70,15 @@ npx tabligh run publish.json
 ```
 
 ### Step 5: Complete Human Approval Gate
-Check `http://localhost:8791` (or WhatsApp/Telegram status notifications) for any `PENDING_HUMAN_CLICK` channels (`tiktok`, trending-audio `instagram`). Upload/confirm manually inside your browser session, then mark published:
+Check `http://localhost:8791` (or WhatsApp/Telegram status notifications) for any `PENDING_HUMAN_CLICK` channels (`tiktok`, trending-audio `instagram`). Note that when `CHROME_CDP_URL` is active, `tabligh-os` opens the studio tab, uploads local media via `DOM.setFileInputFiles`, types caption lines, verifies read-back, and halts strictly before clicking Publish. Confirm manually inside your browser session, then mark published:
 ```bash
 npx tabligh mark <episode_id> tiktok PUBLISHED --url "https://www.tiktok.com/@handle/video/123456"
+```
+
+### Step 6: Optional Obsidian Markdown → X Long Article Draft (`v0.2`)
+To convert an Obsidian Markdown note (with `[[wikilinks]]`, `![[images]]`, and auto-injected `edge-funnel` UTMs) into a staged X Long Article draft + Draft.js React Fiber injector (and optionally fill `x.com/compose/articles` via Chrome CDP without clicking Publish):
+```bash
+npx tabligh x-article /path/to/note.md --vault /path/to/obsidian --episode-id <episode_id> --dry-run
+# Live CDP draft fill (halts at PENDING_HUMAN_CLICK):
+npx tabligh x-article /path/to/note.md --vault /path/to/obsidian --episode-id <episode_id> --cdp
 ```

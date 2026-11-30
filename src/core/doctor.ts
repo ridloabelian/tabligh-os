@@ -5,7 +5,7 @@ import type { PlatformId } from "../types.js";
 export interface DoctorCheckItem {
   id: string;
   label: string;
-  category: "runtime" | "official_api" | "notification" | "cdp";
+  category: "runtime" | "official_api" | "notification" | "cdp" | "security";
   status: "ready" | "missing" | "reachable" | "unreachable";
   detail: string;
   envVars?: string[];
@@ -144,6 +144,18 @@ export async function runDoctor(options: {
     status: cdpStatus,
     detail: cdpDetail,
     envVars: ["CHROME_CDP_URL"],
+  });
+
+  const accessReady = Boolean(env.CF_ACCESS_TEAM?.trim() && env.CF_ACCESS_AUD?.trim());
+  checks.push({
+    id: "security.cf_access",
+    label: "Cloudflare Access JWT Auth (Optional)",
+    category: "security",
+    status: accessReady ? "ready" : "missing",
+    detail: accessReady
+      ? `Configured for team ${env.CF_ACCESS_TEAM?.trim()}`
+      : "Not configured (local-only access; set CF_ACCESS_TEAM + CF_ACCESS_AUD before exposing via Tunnel)",
+    envVars: ["CF_ACCESS_TEAM", "CF_ACCESS_AUD"],
   });
 
   const platform = os.platform();

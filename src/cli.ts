@@ -8,6 +8,7 @@ import { ingestSource } from "./core/ingest.js";
 import { planBundle, runPipeline } from "./core/state-machine.js";
 import { enrichBundleWithUtm } from "./core/utm.js";
 import { validateBundle } from "./core/validator.js";
+import { prepareXArticleDraft } from "./core/x-article.js";
 import { TablighDatabase } from "./db/database.js";
 import { seedDemoData } from "./demo/seed.js";
 import { createApp } from "./server/app.js";
@@ -68,7 +69,7 @@ function parseFlags(argv: string[]): { positional: string[]; flags: Record<strin
 }
 
 function printHelp(): void {
-  console.log(`tabligh-os CLI v0.1.0 — Agentic Omnichannel Publishing & Physical Approval Gate
+  console.log(`tabligh-os CLI v0.2.0 — Agentic Omnichannel Publishing & Physical Approval Gate
 
 Usage:
   tabligh ingest <source.md | folder> [--out publish.json] [--episode-id <id>]
@@ -76,6 +77,7 @@ Usage:
   tabligh plan <publish.json> [--db ./data/tabligh.db]
   tabligh run [publish.json] [--only yt,x] [--dry-run] [--db ./data/tabligh.db]
   tabligh mark <episode_id> <platform> <PUBLISHED|FAILED> [--url <url>] [--note <note>]
+  tabligh x-article <file.md> [--vault <dir>] [--episode-id <id>] [--staging-dir <dir>] [--cdp] [--dry-run]
   tabligh doctor [--json]
   tabligh serve [--port 8791] [--demo] [--db ./data/tabligh.db]
 `);
@@ -239,6 +241,27 @@ export async function runCli(argv: string[]): Promise<number> {
       } finally {
         db.close();
       }
+    }
+
+    case "x-article": {
+      const mdPath = positional[0];
+      if (!mdPath) {
+        console.error(
+          "Usage: tabligh x-article <file.md> [--vault <dir>] [--episode-id <id>] [--staging-dir <dir>] [--cdp] [--dry-run]",
+        );
+        return 1;
+      }
+
+      const result = await prepareXArticleDraft({
+        markdownPath: mdPath,
+        vaultDir: typeof flags.vault === "string" ? flags.vault : undefined,
+        episodeId: typeof flags["episode-id"] === "string" ? flags["episode-id"] : undefined,
+        stagingDir: typeof flags["staging-dir"] === "string" ? flags["staging-dir"] : undefined,
+        useCdp: Boolean(flags.cdp),
+        dryRun: Boolean(flags["dry-run"]),
+      });
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
     }
 
     case "doctor": {

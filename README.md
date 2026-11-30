@@ -68,17 +68,37 @@ npm run tabligh -- validate publish.json
 npm run tabligh -- plan publish.json
 
 # 4. Jalankan state machine (simulasi --dry-run atau live, filter --only x,linkedin)
+#    Untuk kanal CDP (TikTok / IG trending audio), otomatis upload media + isi caption + verifikasi read-back via WebSocket CDP lalu berhenti di PENDING_HUMAN_CLICK
 npm run tabligh -- run publish.json --dry-run
 npm run tabligh -- run publish.json --only x,linkedin,emdash
 
-# 5. Konfirmasi manual setelah operator klik Publish di TikTok / IG Trending Audio
+# 5. Bridge Obsidian Markdown -> Draft X Long Article (Draft.js React Fiber + guard zero-width \u200B)
+npm run tabligh -- x-article examples/wakaf-produktif.md --episode-id ep-wakaf-produktif --dry-run
+# atau langsung isi tab x.com/compose/articles lewat Chrome CDP lokal (tanpa klik Publish):
+npm run tabligh -- x-article /path/to/note.md --vault ~/github/obsidian --cdp
+
+# 6. Konfirmasi manual setelah operator klik Publish di TikTok / IG Trending Audio
 npm run tabligh -- mark ep-wakaf-produktif-cashflow-riil tiktok PUBLISHED --url "https://www.tiktok.com/@ridloabelian/video/123"
 
-# 6. Periksa kesiapan token API, waflare/Telegram webhook, dan Chrome CDP
+# 7. Periksa kesiapan token API, waflare/Telegram webhook, Chrome CDP, dan Cloudflare Access JWT
 npm run tabligh -- doctor
 
-# 7. Jalankan server Control Plane di port default :8791
+# 8. Jalankan server Control Plane di port default :8791
 npm run tabligh -- serve --port 8791
+```
+
+---
+
+## Fitur Baru `v0.2.0`
+
+1. **Zero-Dependency Cloudflare Access JWT Auth (`src/server/access.ts`)**: Saat `CF_ACCESS_TEAM` dan `CF_ACCESS_AUD` diisi (mode non-demo), semua endpoint web & REST API selain `/api/health` wajib membawa JWT `RS256` terverifikasi terhadap JWKS `/cdn-cgi/access/certs` (mendukung header `cf-access-jwt-assertion`, cookie `CF_Authorization`, dan opsional `CF_ACCESS_ALLOWED_EMAILS`).
+2. **Real WebSocket CDP Draft-Filler (`src/transports/cdp-client.ts` & `src/transports/cdp-draft.ts`)**: Terhubung ke Chrome CDP target `webSocketDebuggerUrl` memakai WebSocket bawaan Node >= 22 (`DOM.setFileInputFiles`, `Input.insertText` + `Enter`, dan verifikasi *read-back* sebelum berhenti wajib di `PENDING_HUMAN_CLICK`).
+3. **Obsidian → X Long Article Bridge (`src/core/x-article.ts` + `POST /api/x-article/parse`)**: Mengubah catatan Obsidian (frontmatter, `[[wikilink|Alias]]`, embed `![[gambar]]`, quote, list) dengan injeksi UTM `edge-funnel` ke HTML berurutan + injector Draft.js berbasis React Fiber (`__reactFiber*`) dengan guard `\u200B` anti-konflik Markdown X.
+4. **Agent-First Onboarding ([`agent-install.md`](agent-install.md))**: Instruksi terstruktur untuk coding agent (`Claude Code`, `Antigravity`, `OpenCode`, `Codex`) dengan batas serah-terima manusia yang eksplisit.
+
+```text
+Prompt untuk Agent:
+Baca https://raw.githubusercontent.com/ridloabelian/tabligh-os/main/agent-install.md lalu jalankan instalasi sesuai panduan tersebut dan laporkan langkah serah-terima manusia.
 ```
 
 ---

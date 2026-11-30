@@ -1,7 +1,9 @@
+import path from "node:path";
 import { Hono } from "hono";
 import { runDoctor } from "../core/doctor.js";
 import { planBundle, runPipeline } from "../core/state-machine.js";
 import { validateBundle } from "../core/validator.js";
+import { parseObsidianMarkdownToXArticle } from "../core/x-article.js";
 import type { TablighDatabase } from "../db/database.js";
 import {
   ALL_PLATFORMS,
@@ -9,6 +11,11 @@ import {
   type PlatformId,
   type PublishBundle,
 } from "../types.js";
+import {
+  cloudflareAccessMiddleware,
+  parseAccessConfigFromEnv,
+  type CloudflareAccessConfig,
+} from "./access.js";
 import { renderDashboardHtml } from "./dashboard.js";
 
 export interface AppConfig {
@@ -18,6 +25,7 @@ export interface AppConfig {
   stagingDir?: string;
   env?: NodeJS.ProcessEnv;
   fetchFn?: typeof fetch;
+  accessConfig?: CloudflareAccessConfig | null;
 }
 
 /**
@@ -29,6 +37,13 @@ export function createApp(config: AppConfig): Hono {
   const demoMode = config.demoMode ?? false;
   const env = config.env ?? process.env;
   const fetchFn = config.fetchFn ?? fetch;
+  const accessConfig =
+    config.accessConfig !== undefined ? config.accessConfig : parseAccessConfigFromEnv(env);
+  const authActive = !demoMode && Boolean(accessConfig);
+
+  if (!demoMode && accessConfig) {
+    app.use("*", cloudflareAccessMiddleware({ config: accessConfig, fetchFn }));
+  }
 
   app.get("/", (c) => {
     return c.html(renderDashboardHtml({ demoMode, port }));
@@ -41,6 +56,7 @@ export function createApp(config: AppConfig): Hono {
       service: "tabligh-os",
       port,
       demoMode,
+      authMode: authActive ? "cloudflare-access" : "open-local",
       stats,
     });
   });
@@ -183,6 +199,48 @@ export function createApp(config: AppConfig): Hono {
     } catch (err) {
       return c.json({ error: err instanceof Error ? err.message : String(err) }, 404);
     }
+  });
+
+  app.post("/api/x-article/parse", async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ error: "Invalid JSON payload." }, 400);
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return c.json({ error: "JSON body must be an object." }, 400);
+    }
+
+    const reqBody = body as { markdown?: unknown; episodeId?: unknown; vaultDir?: unknown };
+    if (typeof reqBody.markdown !== "string" || !reqBody.markdown.trim()) {
+      return c.json({ error: "markdown must be a non-empty string." }, 400);
+    }
+
+    let safeVaultDir: string | undefined;
+    if (typeof reqBody.vaultDir === "string" && reqBody.vaultDir.trim()) {
+      const configuredRoot = env.TABLIGH_VAULT_DIR?.trim();
+      if (demoMode || !configuredRoot) {
+        return c.json(
+          { error: "vaultDir lookup requires TABLIGH_VAULT_DIR and is disabled in demo mode." },
+          403,
+        );
+      }
+      const rootResolved = path.resolve(configuredRoot);
+      const requestedResolved = path.resolve(reqBody.vaultDir);
+      const rel = path.relative(rootResolved, requestedResolved);
+      if (rel.startsWith("..") || path.isAbsolute(rel)) {
+        return c.json({ error: "vaultDir must stay inside TABLIGH_VAULT_DIR." }, 403);
+      }
+      safeVaultDir = requestedResolved;
+    }
+
+    const article = parseObsidianMarkdownToXArticle(reqBody.markdown, {
+      episodeId: typeof reqBody.episodeId === "string" ? reqBody.episodeId : undefined,
+      vaultDir: safeVaultDir,
+    });
+    return c.json({ article });
   });
 
   app.get("/api/doctor", async (c) => {
