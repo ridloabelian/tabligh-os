@@ -53,6 +53,37 @@ describe("Official API adapter, CDP Draft-Filler & waflare/Telegram webhooks", (
     });
     expect(emRes.ok).toBe(true);
     expect(emRes.publishedUrl).toBe("https://ridlo.id/posts/test-post");
+
+    const fbPostRes = await publishViaOfficialApi({
+      episodeId: "ep-api",
+      target: {
+        platform: "facebook",
+        format: "post",
+        body: "Native Facebook story post for Indonesian business owners.",
+        ctaUrl: "https://ridlo.id/posts/test-post?utm_source=facebook",
+      },
+      env: { META_GRAPH_TOKEN: "meta-tok", FACEBOOK_PAGE_ID: "pg-123" },
+      fetchFn: mockFetch,
+    });
+    expect(fbPostRes.ok).toBe(true);
+    expect(fbPostRes.outcome).toBe("PUBLISHED");
+    expect(calls.at(-1)?.url).toBe("https://graph.facebook.com/v22.0/pg-123/feed");
+    expect(calls.at(-1)?.body.message).toContain("Native Facebook story post");
+
+    const fbReelsRes = await publishViaOfficialApi({
+      episodeId: "ep-api",
+      target: {
+        platform: "facebook",
+        format: "reels",
+        body: "Native Facebook Reels caption",
+        media: [{ path: "clip.mp4", type: "video", width: 1080, height: 1920 }],
+      },
+      env: { META_GRAPH_TOKEN: "meta-tok", FACEBOOK_PAGE_ID: "   " },
+      fetchFn: mockFetch,
+    });
+    expect(fbReelsRes.ok).toBe(true);
+    expect(fbReelsRes.publishedUrl).toBe("https://www.facebook.com/reel/ep-api");
+    expect(calls.at(-1)?.url).toBe("https://graph.facebook.com/v22.0/me/video_reels");
   });
 
   it("stages CDP draft packet & attaches to reachable Chrome CDP without auto-clicking publish", async () => {

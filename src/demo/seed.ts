@@ -61,6 +61,14 @@ export function seedDemoData(db: TablighDatabase): void {
         ctaUrl: "https://ridlo.id/posts/wakaf-produktif-cashflow-riil",
       },
       {
+        platform: "facebook",
+        format: "post",
+        transport: "official_api",
+        body: "Mengapa program wakaf produktif di lapangan sering berhenti setelah peresmian?\n\nDari pengalaman mengelola aset wakaf, masalahnya jarang di niat baik — melainkan disiplin memisahkan pokok wakaf dengan biaya operasional harian.\n\nBaca studi kasus arsitekturnya di sini: https://ridlo.id/posts/wakaf-produktif-cashflow-riil",
+        tags: ["WakafProduktif", "TataKelola", "Indonesia"],
+        ctaUrl: "https://ridlo.id/posts/wakaf-produktif-cashflow-riil",
+      },
+      {
         platform: "whatsapp_channel",
         format: "broadcast",
         transport: "official_api",
@@ -189,21 +197,21 @@ export function seedDemoData(db: TablighDatabase): void {
         title: "Tabligh OS: Operasionalisasi Prinsip Bi Qadri Uqulihim",
         slug: "tabligh-os-bi-qadri-uqulihim",
         collection: "posts",
-        body: "Satu gagasan inti tidak pernah boleh disalin-tempel mentah ke delapan platform. Prinsip Bi qadri 'uqulihim menuntut adaptasi format, kedalaman, dan panggilan bertindak sesuai nalar audiens tiap kanal.",
+        body: "Satu gagasan inti tidak pernah boleh disalin-tempel mentah ke sembilan platform. Prinsip Bi qadri 'uqulihim menuntut adaptasi format, kedalaman, dan panggilan bertindak sesuai nalar audiens tiap kanal.",
         ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
       },
       {
         platform: "x",
         format: "tweet",
         transport: "official_api",
-        body: "Copy-paste satu teks ke 8 platform bukanlah omnichannel — itu spam terdistribusi. Prinsip Bi qadri 'uqulihim menuntut adaptasi native per kanal: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
+        body: "Copy-paste satu teks ke 9 platform bukanlah omnichannel — itu spam terdistribusi. Prinsip Bi qadri 'uqulihim menuntut adaptasi native per kanal: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
         ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
       },
       {
         platform: "linkedin",
         format: "post",
         transport: "official_api",
-        body: "Satu tesis mendalam dapat hidup dalam 8 bentuk yang masing-masing terasa native:\n• Esai kanonik di EmDash\n• Thread tajam di X\n• Kerangka strategis di LinkedIn\n• Broadcast ringkas di WhatsApp Channel\n\nKlik Run Dry-Run di dashboard untuk simulasi state machine: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
+        body: "Satu tesis mendalam dapat hidup dalam 9 bentuk yang masing-masing terasa native:\n• Esai kanonik di EmDash\n• Thread tajam di X\n• Kerangka strategis di LinkedIn\n• Ringkasan cerita di Facebook Page\n• Broadcast ringkas di WhatsApp Channel\n\nKlik Run Dry-Run di dashboard untuk simulasi state machine: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
         ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
       },
       {
@@ -214,10 +222,17 @@ export function seedDemoData(db: TablighDatabase): void {
         ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
       },
       {
+        platform: "facebook",
+        format: "post",
+        transport: "official_api",
+        body: "Menyampaikan pesan kepada pemilik usaha senior tentu berbeda gayanya dengan obrolan di komunitas developer. Prinsip Bi qadri 'uqulihim memastikan satu riset yang sama dikemas pas untuk masing-masing pembaca: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
+        ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
+      },
+      {
         platform: "whatsapp_channel",
         format: "broadcast",
         transport: "official_api",
-        body: "*Rilis Mingguan Tabligh OS*\n\nMengubah 1 artikel riset menjadi paket distribusi lintas 8 kanal dengan atribusi edge-funnel otomatis: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
+        body: "*Rilis Mingguan Tabligh OS*\n\nMengubah 1 artikel riset menjadi paket distribusi lintas 9 kanal dengan atribusi edge-funnel otomatis: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
         ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
       },
       {
@@ -225,7 +240,7 @@ export function seedDemoData(db: TablighDatabase): void {
         format: "video",
         transport: "cdp_draft",
         useTrendingAudio: true,
-        body: "Satu tulisan panjang bisa jadi 8 konten berbeda tanpa terasa robotik. Begini alur kerjanya dengan tabligh-os.\n\nSelengkapnya: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
+        body: "Satu tulisan panjang bisa jadi 9 konten berbeda tanpa terasa robotik. Begini alur kerjanya dengan tabligh-os.\n\nSelengkapnya: https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
         tags: ["contentdistribution", "omnichannel", "tablighos"],
         ctaUrl: "https://ridlo.id/posts/tabligh-os-bi-qadri-uqulihim",
         media: [{ path: "examples/agentic-short-pack/sample-faststart.mp4", type: "video", width: 1080, height: 1920, durationSec: 49 }],
@@ -267,6 +282,7 @@ export function seedDemoData(db: TablighDatabase): void {
         x: "https://x.com/ridloabelian/status/1899001122",
         linkedin: "https://www.linkedin.com/feed/update/urn:li:share:7301122334/",
         threads: "https://www.threads.net/@ridloabelian/post/C8Wakaf01",
+        facebook: "https://www.facebook.com/ridloabelian/posts/ep-2026-wakaf",
         whatsapp_channel: "https://whatsapp.com/channel/tabligh/ep-2026-wakaf",
       };
       db.transitionJobStatus(
@@ -337,7 +353,7 @@ export function seedDemoData(db: TablighDatabase): void {
     channel: "waflare",
     status: "sent",
     summary:
-      "TABLIGH OS · 5 Official API channels PUBLISHED, 1 SCHEDULED, 2 PENDING_HUMAN_CLICK (TikTok, IG Reels).",
+      "TABLIGH OS · 6 Official API channels PUBLISHED, 1 SCHEDULED, 2 PENDING_HUMAN_CLICK (TikTok, IG Reels).",
     responseCode: 200,
     error: null,
   });

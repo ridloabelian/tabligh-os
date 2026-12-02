@@ -432,6 +432,42 @@ function validatePlatformConstraints(target: PlatformTarget, issues: ValidationI
       break;
     }
 
+    case "facebook": {
+      if (!target.body.trim()) {
+        issues.push({
+          code: "EMPTY_BODY",
+          severity: "error",
+          platform,
+          format,
+          field: "body",
+          message: "Facebook post body cannot be empty.",
+        });
+      } else if (target.body.length > 63206) {
+        issues.push({
+          code: "CHAR_LIMIT_EXCEEDED",
+          severity: "error",
+          platform,
+          format,
+          field: "body",
+          message: `Facebook body exceeds 63206 characters (${target.body.length}/63206).`,
+        });
+      }
+      if (format === "reels") {
+        const video = media.find((m) => m.type === "video");
+        if (!video) {
+          issues.push({
+            code: "MEDIA_REQUIRED",
+            severity: "error",
+            platform,
+            format,
+            field: "media",
+            message: "Facebook Reels requires 1 vertical (9:16) video asset.",
+          });
+        }
+      }
+      break;
+    }
+
     case "whatsapp_channel": {
       if (!target.body.trim()) {
         issues.push({

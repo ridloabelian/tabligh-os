@@ -43,6 +43,10 @@ const CDP_SELECTOR_SPECS: Partial<Record<PlatformId, CdpPlatformSelectorSpec>> =
     fileInputExpr: `document.querySelector('input[data-testid="fileInput"]')`,
     captionExpr: `document.querySelector('[data-testid="tweetTextarea_0"]')`,
   },
+  facebook: {
+    fileInputExpr: `document.querySelector('input[type="file"]')`,
+    captionExpr: `document.querySelector('[role="textbox"][contenteditable="true"], textarea')`,
+  },
 };
 
 const DEFAULT_SELECTOR_SPEC: CdpPlatformSelectorSpec = {

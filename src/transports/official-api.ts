@@ -40,6 +40,10 @@ function buildSimulatedUrl(episodeId: string, target: PlatformTarget): string {
       return `https://www.instagram.com/p/${shortId}/`;
     case "threads":
       return `https://www.threads.net/@ridloabelian/post/${shortId}`;
+    case "facebook":
+      return target.format === "reels"
+        ? `https://www.facebook.com/reel/${shortId}`
+        : `https://www.facebook.com/ridloabelian/posts/${shortId}`;
     case "whatsapp_channel":
       return `https://whatsapp.com/channel/tabligh/${shortId}`;
     case "emdash":
@@ -279,6 +283,47 @@ export async function publishViaOfficialApi(
           externalId: id,
           publishedUrl: buildSimulatedUrl(episodeId, target),
           message: `Published via Meta Graph API (${target.platform})`,
+        };
+      }
+
+      case "facebook": {
+        const token = env.META_GRAPH_TOKEN;
+        if (!token) {
+          return missingCredentialMessage("facebook", "META_GRAPH_TOKEN");
+        }
+        const pageId = env.FACEBOOK_PAGE_ID?.trim() || "me";
+        const endpoint =
+          target.format === "reels"
+            ? `https://graph.facebook.com/v22.0/${pageId}/video_reels`
+            : `https://graph.facebook.com/v22.0/${pageId}/feed`;
+
+        const res = await postJson(
+          fetchFn,
+          endpoint,
+          { authorization: `Bearer ${token}` },
+          {
+            message: target.body,
+            link: target.ctaUrl,
+            media: target.media ?? [],
+            published: !scheduled,
+            scheduled_publish_time: scheduled ? target.scheduledAt : undefined,
+          },
+        );
+        if (!res.ok) {
+          return {
+            ok: false,
+            outcome: "FAILED",
+            message: `Meta Graph API returned HTTP ${res.status}`,
+            error: JSON.stringify(res.data),
+          };
+        }
+        const id = typeof res.data.id === "string" ? res.data.id : `facebook-${episodeId}`;
+        return {
+          ok: true,
+          outcome: scheduled ? "SCHEDULED" : "PUBLISHED",
+          externalId: id,
+          publishedUrl: buildSimulatedUrl(episodeId, target),
+          message: `Published via Meta Graph API (facebook:${target.format})`,
         };
       }
 

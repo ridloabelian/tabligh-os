@@ -5,6 +5,7 @@ export type PlatformId =
   | "x"
   | "linkedin"
   | "threads"
+  | "facebook"
   | "whatsapp_channel"
   | "emdash";
 
@@ -161,6 +162,7 @@ export const ALL_PLATFORMS: readonly PlatformId[] = [
   "x",
   "linkedin",
   "threads",
+  "facebook",
   "whatsapp_channel",
   "emdash",
 ] as const;
@@ -172,6 +174,7 @@ export const PLATFORM_LABELS: Record<PlatformId, string> = {
   x: "X",
   linkedin: "LinkedIn",
   threads: "Threads",
+  facebook: "Facebook",
   whatsapp_channel: "WhatsApp Channel",
   emdash: "EmDash CMS",
 };
@@ -183,6 +186,7 @@ export const PLATFORM_STUDIO_URLS: Record<PlatformId, string> = {
   x: "https://x.com/compose/post",
   linkedin: "https://www.linkedin.com/feed/",
   threads: "https://www.threads.net/",
+  facebook: "https://business.facebook.com/latest/composer",
   whatsapp_channel: "https://web.whatsapp.com/",
   emdash: "https://ridlo.id/_emdash/admin",
 };

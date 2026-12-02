@@ -14,10 +14,11 @@ Operasionalisasi **Pilar 4 *Tabligh — Bi qadri 'uqulihim***: menyampaikan satu
 Terinspirasi dari pola terbaik `CzzzzzzJ/mdldm-maitian` dan dirancang ulang dari *First Principles*:
 
 1. **Lintas OS (Linux `systemd` & macOS `launchd`)** — berjalan di Node.js >= 22 + TypeScript + Hono + `node:sqlite`, tanpa ketergantungan macOS.
-2. **8 Kanal Global & Indonesia-First** — YouTube (`long` & `shorts`), Instagram (`reels` & `carousel`), TikTok (`video` & `photo_carousel`), X (`tweet`, `thread`, `article`), LinkedIn, Threads, WhatsApp Channel, serta CMS EmDash (`ridlo.id`).
+2. **9 Kanal Global & Indonesia-First** — YouTube (`long` & `shorts`), Instagram (`reels` & `carousel`), TikTok (`video` & `photo_carousel`), X (`tweet`, `thread`, `article`), LinkedIn, Threads, Facebook (`post` & `reels`), WhatsApp Channel, serta CMS EmDash (`ridlo.id`).
 3. **Hybrid Dual-Transport + Physical Approval Gate** — API resmi dijadwalkan/dipublikasikan otomatis setelah lulus validator deterministik, sementara platform anti-bot ketat (TikTok Web & IG Trending Audio) wajib berhenti di **`PENDING_HUMAN_CLICK`** dengan staging paket + CDP Draft-Filler (tanpa pernah menyimpan password).
 4. **Atribusi `edge-funnel` Otomatis** — setiap URL keluar pada `publish.json` disuntik parameter `?utm_source=<platform>&utm_medium=social&utm_campaign=<episode_id>&ef_ep=<episode_id>`.
 5. **Notifikasi Interaktif Indonesia-First** — status kartu rilis terkirim ke **WhatsApp (`waflare` webhook)** & **Telegram Bot API**.
+6. **1 Project × 8 Pinned Antigravity Sessions** — 1 ruang kerja `tabligh-os` melayani 1 sesi `[00-Hulu]` + 7 sesi spesialis kanal sosial media dengan *progressive disclosure* lewat `.agents/skills/tabligh-repurpose/`.
 
 ---
 
@@ -26,10 +27,10 @@ Terinspirasi dari pola terbaik `CzzzzzzJ/mdldm-maitian` dan dirancang ulang dari
 ```mermaid
 flowchart LR
   SRC["Source Content (.md / 9:16 Video Manifest)"] --> INGEST["tabligh ingest + UTM edge-funnel"]
-  INGEST --> PJ["publish.json (8 Native Targets)"]
+  INGEST --> PJ["publish.json (9 Native Targets)"]
   PJ --> VAL["Deterministic Validator (Limits, Aspect, MP4 moov faststart, SHA-256)"]
   VAL --> DB[("SQLite State Machine (data/tabligh.db)")]
-  DB -->|"Official API Channels"| API["Official API Transport (YT, X, LinkedIn, Meta, EmDash, WA)"]
+  DB -->|"Official API Channels"| API["Official API Transport (YT, X, LinkedIn, Meta IG/Threads/FB, EmDash, WA)"]
   DB -->|"High-Risk Anti-Bot"| CDP["CDP Draft-Filler + Human Approval Queue"]
   API --> PUB["SCHEDULED / PUBLISHED"]
   CDP --> GATE["PENDING_HUMAN_CLICK (Physical Approval Gate)"]
@@ -42,7 +43,7 @@ flowchart LR
 
 ## Quickstart 5 Detik (`npm run demo`)
 
-Lihat seluruh Control Plane, Human Approval Queue ("Siap Klik Publish"), Matriks 8 Kanal, dan Healthcheck **tanpa kredensial API apa pun**:
+Lihat seluruh Control Plane, Human Approval Queue ("Siap Klik Publish"), Matriks 9 Kanal, dan Healthcheck **tanpa kredensial API apa pun**:
 
 ```bash
 git clone https://github.com/ridloabelian/tabligh-os.git
@@ -89,12 +90,14 @@ npm run tabligh -- serve --port 8791
 
 ---
 
-## Fitur Baru `v0.2.0`
+## Fitur `v0.2.0` – `v0.3.0`
 
-1. **Zero-Dependency Cloudflare Access JWT Auth (`src/server/access.ts`)**: Saat `CF_ACCESS_TEAM` dan `CF_ACCESS_AUD` diisi (mode non-demo), semua endpoint web & REST API selain `/api/health` wajib membawa JWT `RS256` terverifikasi terhadap JWKS `/cdn-cgi/access/certs` (mendukung header `cf-access-jwt-assertion`, cookie `CF_Authorization`, dan opsional `CF_ACCESS_ALLOWED_EMAILS`).
-2. **Real WebSocket CDP Draft-Filler (`src/transports/cdp-client.ts` & `src/transports/cdp-draft.ts`)**: Terhubung ke Chrome CDP target `webSocketDebuggerUrl` memakai WebSocket bawaan Node >= 22 (`DOM.setFileInputFiles`, `Input.insertText` + `Enter`, dan verifikasi *read-back* sebelum berhenti wajib di `PENDING_HUMAN_CLICK`).
-3. **Obsidian → X Long Article Bridge (`src/core/x-article.ts` + `POST /api/x-article/parse`)**: Mengubah catatan Obsidian (frontmatter, `[[wikilink|Alias]]`, embed `![[gambar]]`, quote, list) dengan injeksi UTM `edge-funnel` ke HTML berurutan + injector Draft.js berbasis React Fiber (`__reactFiber*`) dengan guard `\u200B` anti-konflik Markdown X.
-4. **Agent-First Onboarding ([`agent-install.md`](agent-install.md))**: Instruksi terstruktur untuk coding agent (`Claude Code`, `Antigravity`, `OpenCode`, `Codex`) dengan batas serah-terima manusia yang eksplisit.
+1. **Facebook Page & Reels Adapter (`v0.3.0`)**: Dukungan penuh kanal `facebook` (`post` <= `63.206` char dan `reels` `9:16` faststart MP4) via Meta Graph API (`/{pageId}/feed` & `/{pageId}/video_reels` memakai `META_GRAPH_TOKEN` + `FACEBOOK_PAGE_ID`).
+2. **Omnichannel Antigravity Workspace (`v0.3.0`)**: Auto-discovery `.agents/skills/tabligh-repurpose/` dengan 8 playbook spesialis kanal (*progressive disclosure*), peta sesi `channels/SESSION-MAP.md` (`1 Hulu + 7 Hilir`), dan log evaluasi hook di `channels/<kanal>/README.md`.
+3. **Zero-Dependency Cloudflare Access JWT Auth (`src/server/access.ts`)**: Saat `CF_ACCESS_TEAM` dan `CF_ACCESS_AUD` diisi (mode non-demo), semua endpoint web & REST API selain `/api/health` wajib membawa JWT `RS256` terverifikasi terhadap JWKS `/cdn-cgi/access/certs` (mendukung header `cf-access-jwt-assertion`, cookie `CF_Authorization`, dan opsional `CF_ACCESS_ALLOWED_EMAILS`).
+4. **Real WebSocket CDP Draft-Filler (`src/transports/cdp-client.ts` & `src/transports/cdp-draft.ts`)**: Terhubung ke Chrome CDP target `webSocketDebuggerUrl` memakai WebSocket bawaan Node >= 22 (`DOM.setFileInputFiles`, `Input.insertText` + `Enter`, dan verifikasi *read-back* sebelum berhenti wajib di `PENDING_HUMAN_CLICK`).
+5. **Obsidian → X Long Article Bridge (`src/core/x-article.ts` + `POST /api/x-article/parse`)**: Mengubah catatan Obsidian (frontmatter, `[[wikilink|Alias]]`, embed `![[gambar]]`, quote, list) dengan injeksi UTM `edge-funnel` ke HTML berurutan + injector Draft.js berbasis React Fiber (`__reactFiber*`) dengan guard `\u200B` anti-konflik Markdown X.
+6. **Agent-First Onboarding ([`agent-install.md`](agent-install.md))**: Instruksi terstruktur untuk coding agent (`Claude Code`, `Antigravity`, `OpenCode`, `Codex`) dengan batas serah-terima manusia yang eksplisit.
 
 ```text
 Prompt untuk Agent:
@@ -113,6 +116,7 @@ Baca https://raw.githubusercontent.com/ridloabelian/tabligh-os/main/agent-instal
 | **Instagram** | `reels`, `carousel` | Caption `<= 2200`, Hashtag `<= 30` | `official_api` (`cdp_draft` jika `useTrendingAudio`) | `PUBLISHED` / `PENDING_HUMAN_CLICK` |
 | **TikTok** | `video`, `photo_carousel` | Caption `<= 2200`, Media `9:16` faststart | **`cdp_draft`** | **`PENDING_HUMAN_CLICK`** |
 | **Threads** | `post`, `thread` | Post/Item `<= 500` | `official_api` | `PUBLISHED` |
+| **Facebook** | `post`, `reels` | Body `<= 63206`, `reels` `9:16` faststart | `official_api` | `SCHEDULED` / `PUBLISHED` |
 | **WhatsApp Channel** | `broadcast` | Body `<= 4096` | `official_api` (`waflare`) | `PUBLISHED` |
 | **EmDash CMS** | `posts`, `notes` | Title `<= 160`, `slug` kebab-case, Body `>= 50` | `official_api` | `PUBLISHED` |
 
@@ -141,9 +145,9 @@ Setiap siklus `run` mengirim kartu status ke:
 
 ---
 
-## Agent Skill
+## Agent Skill & 8 Sesi Pinned Antigravity
 
-Agent coding (`Claude Code`, `saif-agent`, `OpenCode`, `Antigravity`) dapat membaca panduan repurposing native di [`skills/tabligh-repurpose/SKILL.md`](skills/tabligh-repurpose/SKILL.md).
+Agent coding (`Claude Code`, `saif-agent`, `OpenCode`, `Antigravity`) secara otomatis menemukan skill utama di [`.agents/skills/tabligh-repurpose/SKILL.md`](.agents/skills/tabligh-repurpose/SKILL.md) (beserta mirror [`skills/tabligh-repurpose/SKILL.md`](skills/tabligh-repurpose/SKILL.md)), playbook spesialis per kanal di `.agents/skills/tabligh-repurpose/references/`, peta sesi [`channels/SESSION-MAP.md`](channels/SESSION-MAP.md), dan log evaluasi di `channels/<kanal>/README.md`.
 
 ---
 

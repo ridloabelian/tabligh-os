@@ -7,12 +7,13 @@ import { seedDemoData } from "../src/demo/seed.js";
 import { createApp } from "../src/server/app.js";
 
 describe("ingest & HTTP Control Plane API", () => {
-  it("ingests Markdown frontmatter into 8 native targets with edge-funnel UTMs", () => {
+  it("ingests Markdown frontmatter into 9 native targets with edge-funnel UTMs", () => {
     const mdPath = path.resolve("examples/wakaf-produktif.md");
     const bundle = ingestSource(mdPath);
 
     expect(bundle.episodeId).toBe("ep-wakaf-produktif-cashflow-riil");
-    expect(bundle.targets).toHaveLength(8);
+    expect(bundle.targets).toHaveLength(9);
+    expect(bundle.targets.some((t) => t.platform === "facebook" && t.format === "post")).toBe(true);
     for (const target of bundle.targets) {
       expect(target.ctaUrl).toContain(`utm_source=${target.platform}`);
       expect(target.ctaUrl).toContain(`ef_ep=${bundle.episodeId}`);
@@ -28,6 +29,7 @@ describe("ingest & HTTP Control Plane API", () => {
 
     expect(bundle.sourceType).toBe("video_manifest");
     expect(bundle.targets.some((t) => t.platform === "tiktok" && t.transport === "cdp_draft")).toBe(true);
+    expect(bundle.targets.some((t) => t.platform === "facebook" && t.format === "reels")).toBe(true);
 
     const report = validateBundle(bundle, { checkFilesOnDisk: true });
     expect(report.valid).toBe(true);
@@ -59,7 +61,7 @@ describe("ingest & HTTP Control Plane API", () => {
         approvalQueue: Array<{ episodeId: string; platform: string }>;
         platforms: Array<{ id: string }>;
       };
-      expect(ov.platforms).toHaveLength(8);
+      expect(ov.platforms).toHaveLength(9);
       expect(ov.approvalQueue.length).toBeGreaterThanOrEqual(3);
 
       // Mark one approval item as PUBLISHED via HTTP API

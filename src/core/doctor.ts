@@ -41,6 +41,11 @@ const API_CREDENTIAL_SPEC: Array<{
     envVars: ["META_GRAPH_TOKEN", "THREADS_USER_ID"],
   },
   {
+    platform: "facebook",
+    label: "Meta Graph API (Facebook Page/Reels)",
+    envVars: ["META_GRAPH_TOKEN", "FACEBOOK_PAGE_ID"],
+  },
+  {
     platform: "whatsapp_channel",
     label: "WhatsApp Channel (waflare)",
     envVars: ["WAFLARE_CHANNEL_WEBHOOK_URL"],

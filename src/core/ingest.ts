@@ -258,6 +258,17 @@ function ingestMarkdown(filePath: string, options: IngestOptions): PublishBundle
       ctaUrl: canonicalUrl,
     },
     {
+      platform: "facebook",
+      format: "post",
+      transport: "official_api",
+      body: truncateForLimit(
+        `${rawTitle}\n\nBanyak pemilik usaha dan pengurus lembaga sebenarnya punya niat yang kuat, tetapi sering tersendat di urusan eksekusi harian.\n\n${tldr}\n\nTiga hal yang perlu dirapikan sejak awal:\n${coreBullets}\n\nCatatan lengkapnya saya tulis di sini: ${canonicalUrl}`,
+        63000,
+      ),
+      tags: tags.slice(0, 5),
+      ctaUrl: canonicalUrl,
+    },
+    {
       platform: "whatsapp_channel",
       format: "broadcast",
       transport: "official_api",
@@ -407,6 +418,18 @@ function ingestVideoManifest(manifestPath: string, options: IngestOptions): Publ
       transport: "official_api",
       body: truncateForLimit(`${hook}\n\n${summary}\n\n${canonicalUrl}`, 480),
       ctaUrl: canonicalUrl,
+    },
+    {
+      platform: "facebook",
+      format: "reels",
+      transport: "official_api",
+      body: truncateForLimit(
+        `${title}\n\n${hook}\n\n${summary}\n\nReferensi lengkap: ${canonicalUrl}`,
+        63000,
+      ),
+      tags: tags.slice(0, 5),
+      ctaUrl: canonicalUrl,
+      media: [videoAsset],
     },
     {
       platform: "whatsapp_channel",

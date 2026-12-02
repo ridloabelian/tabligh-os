@@ -119,6 +119,7 @@ export function getExpectedAspectRatios(
   if (
     (platform === "youtube" && format === "shorts") ||
     (platform === "instagram" && format === "reels") ||
+    (platform === "facebook" && format === "reels") ||
     (platform === "tiktok" && format === "video")
   ) {
     return ["9:16"];

@@ -150,4 +150,74 @@ describe("deterministic validator", () => {
     ).toBe("cdp_draft");
     expect(resolveEffectiveTransport({ platform: "x", format: "tweet", body: "hi" })).toBe("official_api");
   });
+
+  it("validates Facebook post empty body and Reels 9:16 video requirement", () => {
+    const invalidReport = validateBundle(
+      {
+        schemaVersion: "1.0",
+        episodeId: "ep-fb-invalid",
+        title: "Facebook Invalid",
+        pillar: "Tabligh",
+        sourceType: "manual",
+        targets: [
+          { platform: "facebook", format: "post", body: "   " },
+          { platform: "facebook", format: "post", body: "f".repeat(63207) },
+          {
+            platform: "facebook",
+            format: "reels",
+            body: "Reels without video",
+            media: [{ path: "thumb.png", type: "image", width: 1920, height: 1080 }],
+          },
+        ],
+      },
+      { checkFilesOnDisk: false },
+    );
+    expect(invalidReport.valid).toBe(false);
+    const errCodes = new Set(invalidReport.errors.map((e) => e.code));
+    expect(errCodes.has("EMPTY_BODY")).toBe(true);
+    expect(errCodes.has("CHAR_LIMIT_EXCEEDED")).toBe(true);
+    expect(errCodes.has("MEDIA_REQUIRED")).toBe(true);
+
+    const aspectInvalidReport = validateBundle(
+      {
+        schemaVersion: "1.0",
+        episodeId: "ep-fb-aspect",
+        title: "Facebook Reels Landscape",
+        pillar: "Tabligh",
+        sourceType: "manual",
+        targets: [
+          {
+            platform: "facebook",
+            format: "reels",
+            body: "Wrong aspect ratio video",
+            media: [{ path: "wide.mp4", type: "video", width: 1920, height: 1080 }],
+          },
+        ],
+      },
+      { checkFilesOnDisk: false },
+    );
+    expect(aspectInvalidReport.valid).toBe(false);
+    expect(aspectInvalidReport.errors.some((e) => e.code === "ASPECT_RATIO_MISMATCH")).toBe(true);
+
+    const validReport = validateBundle(
+      {
+        schemaVersion: "1.0",
+        episodeId: "ep-fb-valid",
+        title: "Facebook Valid",
+        pillar: "Tabligh",
+        sourceType: "manual",
+        targets: [
+          { platform: "facebook", format: "post", body: "Valid Facebook post body." },
+          {
+            platform: "facebook",
+            format: "reels",
+            body: "Valid Facebook Reels body.",
+            media: [{ path: "vert.mp4", type: "video", width: 1080, height: 1920 }],
+          },
+        ],
+      },
+      { checkFilesOnDisk: false },
+    );
+    expect(validReport.valid).toBe(true);
+  });
 });

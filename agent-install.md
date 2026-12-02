@@ -30,8 +30,8 @@ Jalankan secara berurutan di mesin Linux (`systemd --user`) atau macOS (`launchd
    [ -f .env ] || cp .env.example .env
    ```
 
-5. **Instal Agent Skill ke direktori skill agen Anda**:
-   Salin [`skills/tabligh-repurpose/SKILL.md`](skills/tabligh-repurpose/SKILL.md) ke folder skill milik agen Anda masing-masing (mis. `~/.claude/skills/tabligh-repurpose/SKILL.md` untuk Claude Code, `~/.gemini/config/skills/tabligh-repurpose/SKILL.md` untuk Antigravity, atau `.agents/skills/tabligh-repurpose/SKILL.md` di workspace target). Jangan asumsikan satu path untuk semua agen.
+5. **Gunakan Agent Skill bawaan (`.agents/skills/tabligh-repurpose/`)**:
+   Antigravity otomatis mendeteksi [`.agents/skills/tabligh-repurpose/SKILL.md`](.agents/skills/tabligh-repurpose/SKILL.md) beserta playbook spesialis per kanal (`references/*.md`) dan peta sesi [`channels/SESSION-MAP.md`](channels/SESSION-MAP.md). Untuk agen lain, salin folder skill dari `.agents/skills/tabligh-repurpose/` atau [`skills/tabligh-repurpose/SKILL.md`](skills/tabligh-repurpose/SKILL.md) ke folder skill milik agen target (mis. `~/.claude/skills/tabligh-repurpose/`). Jangan asumsikan satu path untuk semua agen.
 
 6. **Uji smoke Control Plane lokal (mode demo in-memory di `:8791`)**:
    ```bash
@@ -46,7 +46,7 @@ Jalankan secara berurutan di mesin Linux (`systemd --user`) atau macOS (`launchd
 Langkah berikut melibatkan kredensial privat, sesi login browser lokal, atau keamanan akses jarak jauh. **Agent DILARANG keras mengisi rahasia palsu, menyimpan password platform, atau mengklaim langkah ini selesai**:
 
 1. **Isi token API & webhook notifikasi di `.env`**:
-   - Official API: `YOUTUBE_ACCESS_TOKEN`, `X_BEARER_TOKEN`, `LINKEDIN_ACCESS_TOKEN`, `META_GRAPH_TOKEN`, `EMDASH_TOKEN`, `WAFLARE_CHANNEL_WEBHOOK_URL`.
+   - Official API: `YOUTUBE_ACCESS_TOKEN`, `X_BEARER_TOKEN`, `LINKEDIN_ACCESS_TOKEN`, `META_GRAPH_TOKEN` (+ `INSTAGRAM_IG_USER_ID`, `THREADS_USER_ID`, `FACEBOOK_PAGE_ID`), `EMDASH_TOKEN`, `WAFLARE_CHANNEL_WEBHOOK_URL`.
    - Notifikasi: `WAFLARE_WEBHOOK_URL` + `WAFLARE_TARGET_JID` dan/atau `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`.
 2. **Aktifkan Cloudflare Access sebelum ekspos `:8791` via Tunnel**:
    - Isi `CF_ACCESS_TEAM` (`<team>.cloudflareaccess.com`), `CF_ACCESS_AUD`, dan `CF_ACCESS_ALLOWED_EMAILS` di `.env` agar mode non-demo memblokir akses tanpa JWT `RS256` yang terverifikasi.

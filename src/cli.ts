@@ -69,7 +69,7 @@ function parseFlags(argv: string[]): { positional: string[]; flags: Record<strin
 }
 
 function printHelp(): void {
-  console.log(`tabligh-os CLI v0.2.0 — Agentic Omnichannel Publishing & Physical Approval Gate
+  console.log(`tabligh-os CLI v0.3.0 — Agentic Omnichannel Publishing & Physical Approval Gate
 
 Usage:
   tabligh ingest <source.md | folder> [--out publish.json] [--episode-id <id>]
