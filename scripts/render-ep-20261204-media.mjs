@@ -12,10 +12,12 @@
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
+const require = createRequire(import.meta.url);
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const DEFAULT_OUT_DIR = path.join(
   REPO_ROOT,
@@ -24,12 +26,71 @@ const DEFAULT_OUT_DIR = path.join(
   "assets",
   "ep-20261204-quran-uno-v120",
 );
-const DEFAULT_PLAYWRIGHT_ENTRY =
-  process.env.PLAYWRIGHT_ENTRY ||
-  "/home/ridlo/github/throwaway-event/node_modules/playwright/index.mjs";
-const DEFAULT_CHROMIUM_BIN =
-  process.env.CHROMIUM_EXECUTABLE_PATH ||
-  "/home/ridlo/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+
+async function loadPlaywright() {
+  const explicitEntry = process.env.PLAYWRIGHT_ENTRY?.trim();
+  if (explicitEntry) {
+    const target = explicitEntry.startsWith("file://")
+      ? explicitEntry
+      : path.isAbsolute(explicitEntry) || explicitEntry.includes(path.sep)
+        ? pathToFileURL(path.resolve(explicitEntry)).href
+        : explicitEntry;
+    return import(target);
+  }
+
+  try {
+    const resolved = require.resolve("playwright");
+    return import(pathToFileURL(resolved).href);
+  } catch {
+    try {
+      return await import("playwright");
+    } catch {
+      throw new Error(
+        "Playwright module not found. Install 'playwright' or set PLAYWRIGHT_ENTRY=/path/to/node_modules/playwright/index.mjs.",
+      );
+    }
+  }
+}
+
+function resolveChromiumExecutable(chromium) {
+  const explicitBin = process.env.CHROMIUM_EXECUTABLE_PATH?.trim();
+  if (explicitBin) {
+    return explicitBin;
+  }
+
+  try {
+    const defaultPath = chromium.executablePath();
+    if (defaultPath && fs.existsSync(defaultPath)) {
+      return defaultPath;
+    }
+  } catch {
+    // Fallback to browser cache discovery below
+  }
+
+  const cacheRoot =
+    process.env.PLAYWRIGHT_BROWSERS_PATH?.trim() ||
+    path.join(os.homedir(), ".cache", "ms-playwright");
+  if (fs.existsSync(cacheRoot)) {
+    const entries = fs.readdirSync(cacheRoot, { withFileTypes: true }).sort((a, b) => b.name.localeCompare(a.name));
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      if (entry.name.startsWith("chromium_headless_shell-")) {
+        for (const sub of ["chrome-headless-shell-linux64/chrome-headless-shell", "chrome-headless-shell-mac-arm64/chrome-headless-shell", "chrome-headless-shell-mac-x64/chrome-headless-shell"]) {
+          const candidate = path.join(cacheRoot, entry.name, sub);
+          if (fs.existsSync(candidate)) return candidate;
+        }
+      }
+      if (entry.name.startsWith("chromium-")) {
+        for (const sub of ["chrome-linux/chrome", "chrome-linux64/chrome"]) {
+          const candidate = path.join(cacheRoot, entry.name, sub);
+          if (fs.existsSync(candidate)) return candidate;
+        }
+      }
+    }
+  }
+
+  return undefined;
+}
 
 function parseArgs(argv) {
   const opts = {
@@ -2007,9 +2068,10 @@ async function main() {
   fs.mkdirSync(ytDir, { recursive: true });
 
   const tStart = Date.now();
-  const { chromium } = await import(pathToFileURL(DEFAULT_PLAYWRIGHT_ENTRY).href);
+  const { chromium } = await loadPlaywright();
+  const executablePath = resolveChromiumExecutable(chromium);
   const browser = await chromium.launch({
-    executablePath: DEFAULT_CHROMIUM_BIN,
+    ...(executablePath ? { executablePath } : {}),
     headless: true,
     args: ["--no-sandbox", "--disable-gpu"],
   });

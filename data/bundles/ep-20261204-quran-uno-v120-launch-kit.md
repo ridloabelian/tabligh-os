@@ -6,7 +6,10 @@
 - **Bundle Validated**: `data/bundles/ep-20261204-quran-uno-v120.json` — lulus penuh `npm run tabligh -- validate data/bundles/ep-20261204-quran-uno-v120.json` (**9/9 targets valid, 0 errors, 0 warnings** tanpa `--no-file-check`)
 - **Regenerasi Aset Media (Deterministic, `< 60s`)**:
   ```bash
+  # jika playwright ada di node_modules / NODE_PATH:
   node scripts/render-ep-20261204-media.mjs
+  # atau arahkan via env jika memakai instalasi playwright eksternal:
+  PLAYWRIGHT_ENTRY=/path/to/node_modules/playwright/index.mjs node scripts/render-ep-20261204-media.mjs
   ```
 
 ---
@@ -209,7 +212,7 @@ https://quran.uno/?utm_source=whatsapp_channel&utm_medium=social&utm_campaign=ep
 ## 7. `youtube` (Long-Form 16:9 Architecture Teardown)
 - **Blokir Otomatis**: Missing `YOUTUBE_ACCESS_TOKEN`
 - **UTM URL**: `https://quran.uno/?utm_source=youtube&utm_medium=social&utm_campaign=ep-20261204-quran-uno-v120&ef_ep=ep-20261204-quran-uno-v120`
-- **File Video**: `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/landscape-16x9.mp4` (`1920x1080`, `h264`, `yuv420p`, `24fps`, `aac 44100 Hz`, `495.0s` / 7 chapters, faststart `moov < mdat`)
+- **File Video**: `data/bundles/assets/ep-20261204-quran-uno-v120/landscape-16x9.mp4` (`1920x1080`, `h264`, `yuv420p`, `24fps`, `aac 44100 Hz`, `495.0s` / 7 chapters, faststart `moov < mdat`)
 
 ### Metadata Upload
 - **Title**: `Bedah Arsitektur quran.uno v1.2.0: 0 Dependency, FSRS Tahfizh & MHQ 30 Juz di Edge`
@@ -241,11 +244,11 @@ Coba langsung quran.uno v1.2.0: https://quran.uno/?utm_source=youtube&utm_medium
 - **Blokir Otomatis**: Missing `META_GRAPH_TOKEN`, `INSTAGRAM_IG_USER_ID`
 - **UTM URL**: `https://quran.uno/?utm_source=instagram&utm_medium=social&utm_campaign=ep-20261204-quran-uno-v120&ef_ep=ep-20261204-quran-uno-v120`
 - **File Gambar Carousel (`1080x1350`, `4:5`)**:
-  1. `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/slide-1.png`
-  2. `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/slide-2.png`
-  3. `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/slide-3.png`
-  4. `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/slide-4.png`
-  5. `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/slide-5.png`
+  1. `data/bundles/assets/ep-20261204-quran-uno-v120/slide-1.png`
+  2. `data/bundles/assets/ep-20261204-quran-uno-v120/slide-2.png`
+  3. `data/bundles/assets/ep-20261204-quran-uno-v120/slide-3.png`
+  4. `data/bundles/assets/ep-20261204-quran-uno-v120/slide-4.png`
+  5. `data/bundles/assets/ep-20261204-quran-uno-v120/slide-5.png`
 
 ### Copy-Paste Caption
 ```text
@@ -274,7 +277,7 @@ Mulai baca & uji hafalan di https://quran.uno/?utm_source=instagram&utm_medium=s
 ## 9. `tiktok` (Vertical 9:16 Video · Physical Approval Gate `cdp_draft`)
 - **Blokir Otomatis**: `CHROME_CDP_URL` (`http://127.0.0.1:9222`) unreachable (serta wajib berhenti di `PENDING_HUMAN_CLICK` sebelum tombol Publish diklik manusia di TikTok Studio)
 - **UTM URL**: `https://quran.uno/?utm_source=tiktok&utm_medium=social&utm_campaign=ep-20261204-quran-uno-v120&ef_ep=ep-20261204-quran-uno-v120`
-- **File Video**: `/home/ridlo/github/tabligh-os/data/bundles/assets/ep-20261204-quran-uno-v120/vertical-9x16.mp4` (`1080x1920`, `h264`, `yuv420p`, `30fps`, `aac 44100 Hz`, `55.0s`, faststart `moov < mdat`)
+- **File Video**: `data/bundles/assets/ep-20261204-quran-uno-v120/vertical-9x16.mp4` (`1080x1920`, `h264`, `yuv420p`, `30fps`, `aac 44100 Hz`, `55.0s`, faststart `moov < mdat`)
 - **TikTok Studio URL**: `https://www.tiktok.com/tiktokstudio/upload` (pilih trending audio jika diinginkan karena `useTrendingAudio: true`)
 
 ### Copy-Paste Caption
