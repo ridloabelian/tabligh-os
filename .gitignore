@@ -5,7 +5,11 @@ coverage/
 *.tsbuildinfo
 
 # Local databases & staging packets
-data/
+data/*
+!data/bundles/
+data/bundles/*
+!data/bundles/*-launch-kit.md
+data/bundles/assets/
 *.db
 *.db-shm
 *.db-wal
