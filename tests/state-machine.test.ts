@@ -114,4 +114,63 @@ describe("state machine, Physical Approval Gate & idempotency", () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("supports operator mark PUBLISHED from VALIDATED via audited transition while keeping direct transitionJobStatus strict", () => {
+    const db = new TablighDatabase(":memory:");
+    try {
+      const bundle: PublishBundle = {
+        schemaVersion: "1.0",
+        episodeId: "ep-manual-mark-01",
+        title: "Manual External Publish Test",
+        pillar: "Tabligh",
+        sourceType: "manual",
+        targets: [
+          {
+            platform: "emdash",
+            format: "posts",
+            title: "Direct EmDash Publish",
+            slug: "direct-emdash-publish",
+            body: "Konten terverifikasi untuk publikasi eksternal dengan panjang yang memenuhi batas minimum validator.",
+            ctaUrl: "https://ridlo.id/posts/direct-emdash-publish",
+          },
+          {
+            platform: "x",
+            format: "tweet",
+            body: "Tweet masih tervalidasi https://ridlo.id/posts/direct-emdash-publish",
+            ctaUrl: "https://ridlo.id/posts/direct-emdash-publish",
+          },
+        ],
+      };
+
+      const planned = planBundle(db, bundle, { checkFilesOnDisk: false });
+      expect(planned.valid).toBe(true);
+      const emdashJob = db.listJobs({ episodeId: "ep-manual-mark-01", platform: "emdash" })[0]!;
+      const xJob = db.listJobs({ episodeId: "ep-manual-mark-01", platform: "x" })[0]!;
+      expect(emdashJob.status).toBe("VALIDATED");
+      expect(xJob.status).toBe("VALIDATED");
+
+      // Direct transitionJobStatus from VALIDATED -> PUBLISHED must remain rejected
+      expect(() => db.transitionJobStatus(xJob.id, "PUBLISHED")).toThrow(/Invalid state transition/);
+
+      // Operator markJobByEpisodePlatform performs audited VALIDATED -> UPLOADING -> PUBLISHED
+      const marked = db.markJobByEpisodePlatform(
+        "ep-manual-mark-01",
+        "emdash",
+        "PUBLISHED",
+        "https://ridlo.id/posts/direct-emdash-publish",
+      );
+      expect(marked.status).toBe("PUBLISHED");
+      expect(marked.publishedUrl).toBe("https://ridlo.id/posts/direct-emdash-publish");
+
+      const events = db.listJobEvents(20).filter((e) => e.jobId === emdashJob.id);
+      expect(events.some((e) => e.fromStatus === "VALIDATED" && e.toStatus === "UPLOADING")).toBe(
+        true,
+      );
+      expect(events.some((e) => e.fromStatus === "UPLOADING" && e.toStatus === "PUBLISHED")).toBe(
+        true,
+      );
+    } finally {
+      db.close();
+    }
+  });
 });

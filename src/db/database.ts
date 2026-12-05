@@ -508,6 +508,7 @@ export class TablighDatabase {
     const targetJob =
       jobs.find((j) => j.status === "PENDING_HUMAN_CLICK") ??
       jobs.find((j) => j.status === "SCHEDULED") ??
+      jobs.find((j) => j.status === "VALIDATED") ??
       jobs[0]!;
 
     const msg =
@@ -515,6 +516,15 @@ export class TablighDatabase {
       (toStatus === "PUBLISHED"
         ? `Human operator marked PUBLISHED${url ? ` (${url})` : ""}`
         : `Operator marked FAILED${url ? ` (${url})` : ""}`);
+
+    if (targetJob.status === "VALIDATED" && toStatus === "PUBLISHED") {
+      this.transitionJobStatus(
+        targetJob.id,
+        "UPLOADING",
+        { lastError: null },
+        "Operator confirmed manual/external publish",
+      );
+    }
 
     return this.transitionJobStatus(
       targetJob.id,
