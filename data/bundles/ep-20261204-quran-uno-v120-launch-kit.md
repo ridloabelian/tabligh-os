@@ -16,11 +16,11 @@
 
 ## Ringkasan Status Seluruh 9 Kanal
 
-> **Catatan**: Belum ada kanal sosial eksternal yang ditandai `PUBLISHED` tanpa API/konfirmasi URL live. `emdash` ditangani terpisah oleh koordinator rilis sesudah verifikasi HTTP 200 live di `ridlo.id`.
+> **Catatan**: `emdash` (`ridlo.id`) sudah live sejak `2026-12-05T15:23:02.708Z` (HTTP 200) dan sudah berstatus `PUBLISHED` di `./data/tabligh.db`. Belum ada dari 8 kanal sosial/broadcast lain yang ditandai `PUBLISHED` tanpa API/konfirmasi URL live.
 
 | # | Platform | Format | Transport | Status Validasi & Kesiapan Dispatch | Penyebab Blokir Otomatis (`tabligh doctor`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `emdash` | `posts` | `official_api` | `VALIDATED` — dipublish terpisah via alur `ridlo.id` (jangan mark manual sebelum URL live terkonfirmasi HTTP 200) | `EMDASH_URL`, `EMDASH_TOKEN` belum di-set di env `tabligh-os` |
+| 1 | `emdash` | `posts` | `official_api` | **`PUBLISHED`** — live di `https://ridlo.id/posts/quran-uno-v120-tahfizh-suite-dual-runtime-zero-dependency` (`2026-12-05`, HTTP 200) & sudah ditandai di `./data/tabligh.db` | Tidak diblokir (sudah terbit via alur `ridlo.id`; `EMDASH_URL`/`EMDASH_TOKEN` di `.env` opsional untuk CLI) |
 | 2 | `x` | `thread` (5 tweet) | `official_api` | `VALIDATED` — teks siap copy-paste | Missing `X_BEARER_TOKEN` |
 | 3 | `linkedin` | `post` | `official_api` | `VALIDATED` — teks siap copy-paste | Missing `LINKEDIN_ACCESS_TOKEN` |
 | 4 | `threads` | `thread` (3 post) | `official_api` | `VALIDATED` — teks siap copy-paste | Missing `META_GRAPH_TOKEN`, `THREADS_USER_ID` |
@@ -33,14 +33,12 @@
 ---
 
 ## 1. `emdash` (`ridlo.id`)
-- **Status**: Dikelola terpisah via publikasi `ridlo.id` (slug: `quran-uno-v120-tahfizh-suite-dual-runtime-zero-dependency`).
+- **Status**: **`PUBLISHED`** (live `2026-12-05T15:23:02.708Z`, HTTP 200, ID `01M93CSRHR73F6QE20XNN866BM`, tersinkron di `seed.json` & `./data/tabligh.db`).
+- **Live URL**: `https://ridlo.id/posts/quran-uno-v120-tahfizh-suite-dual-runtime-zero-dependency`
 - **UTM URL**: `https://quran.uno/?utm_source=emdash&utm_medium=social&utm_campaign=ep-20261204-quran-uno-v120&ef_ep=ep-20261204-quran-uno-v120`
 - **Judul**: `quran.uno v1.2.0: Tahfizh Suite 3 Gelombang, 0-Dependency Dual-Runtime & Edge Hardening`
 - **Tag**: `quran-uno`, `tahfizh`, `fsrs`, `cloudflare-workers`, `wakaf`, `amal-produktif`
-- **Mark command (hanya sesudah URL live HTTP 200 dikonfirmasi)**:
-  ```bash
-  npm run tabligh -- mark ep-20261204-quran-uno-v120 emdash PUBLISHED --url "<url>"
-  ```
+- **Catatan**: Tidak perlu dijalankan ulang (`runPipeline` akan melewati secara idempoten karena sudah `PUBLISHED`).
 
 ---
 
