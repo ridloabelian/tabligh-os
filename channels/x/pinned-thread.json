@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep-x-profile-pin",
+  "title": "Ridlo Abelian — Pinned Builder Map (Waqf x Sovereign AI)",
+  "pillar": "P4 · Open-Source Builder Authority",
+  "sourceType": "manual",
+  "canonicalUrl": "https://ridlo.id",
+  "targets": [
+    {
+      "platform": "x",
+      "format": "thread",
+      "transport": "cdp_draft",
+      "ctaUrl": "https://ridlo.id",
+      "body": "I build open-source AI agents, on-device ONNX models, and Sharia financial infrastructure out of Bandung—running lean on Rust, Go, and Cloudflare Edge.\n\n77 public GitHub repos. 42 Hugging Face models, datasets & $0 WASM Spaces.\n\nHere is the live map of what I ship:",
+      "threadItems": [
+        "I build open-source AI agents, on-device ONNX models, and Sharia financial infrastructure out of Bandung—running lean on Rust, Go, and Cloudflare Edge.\n\n77 public GitHub repos. 42 Hugging Face models, datasets & $0 WASM Spaces.\n\nHere is the live map of what I ship:",
+        "Agentic & Edge Stack:\n- saif-agent & saif-bot: pure-Rust autonomous agent & fleet mesh\n- mcp-ssh-server: Go SSH/SFTP MCP with bash AST policy firewall\n- agent-spend-kit & agent-undo: budget envelopes + MCP undo guard\n- edge-anything & edge-pulse: zero-cost CF Edge ops",
+        "Waqf × Sharia AI:\n- dalil-guard & shamela-engine: deterministic Islamic citation firewall\n- tamengnusa & ghadhul-bashar: 100% on-device WebGPU/WASM ONNX guards\n- quran.uno: offline-first Mushaf & Tahfizh suite\n- CEO Amal Produktif (BWI 3.3.00386) · Head of Innovation ANI",
+        "All essays, Zettelkasten notes, live WASM demos, and curated 1,440★ GitHub Star Lists live in my dual-interface Second Brain (built for humans & /llms.txt for agents):\n\nhttps://ridlo.id"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ridlo Abelian — X Banner 1500x500</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1500px;
+      height: 500px;
+      overflow: hidden;
+      background: #090C10;
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1500px;
+      height: 500px;
+      background-color: #090C10;
+      /* Subtle 40px hairline grid + ambient emerald/gold glows */
+      background-image:
+        radial-gradient(circle at 1280px 90px, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.04) 36%, transparent 64%),
+        radial-gradient(circle at 820px 490px, rgba(229, 184, 75, 0.12) 0%, rgba(229, 184, 75, 0.03) 34%, transparent 62%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Subtle rounded inner frame */
+    .frame {
+      position: absolute;
+      inset: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0%, rgba(255, 255, 255, 0.002) 55%, rgba(16, 185, 129, 0.025) 100%);
+      pointer-events: none;
+    }
+
+    /*
+     * STRICT X AVATAR SAFE ZONE:
+     * x: 0..340px kept completely clear of text, icons, and pills
+     * so desktop & mobile circular avatars never cover focal content.
+     */
+    .editorial-block {
+      position: absolute;
+      left: 360px;
+      top: 68px;
+      width: 725px;
+      height: 364px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      background: rgba(16, 185, 129, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981, 0 0 20px rgba(16, 185, 129, 0.65);
+    }
+
+    .headline {
+      display: flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      margin-bottom: 14px;
+    }
+
+    .headline .brand-base {
+      color: #F8FAFC;
+    }
+
+    .headline .brand-tld {
+      color: #E5B84B;
+    }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 14px;
+      height: 52px;
+      margin-left: 10px;
+      border-radius: 3px;
+      background: #10B981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+    }
+
+    .subheadline {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #E2E8F0;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 26px;
+    }
+
+    .proof-pills {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #11161D;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .pill-emerald {
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #34D399;
+    }
+
+    .pill-gold {
+      border: 1px solid rgba(229, 184, 75, 0.42);
+      color: #E5B84B;
+    }
+
+    .pill-slate {
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      color: #CBD5E1;
+    }
+
+    .footer-cmd {
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 500;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-cmd .prompt {
+      color: #E5B84B;
+      font-weight: 700;
+    }
+
+    .footer-cmd .url {
+      color: #E2E8F0;
+    }
+
+    /* Right Emblem Block */
+    .emblem-block {
+      position: absolute;
+      left: 1125px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .squircle {
+      position: relative;
+      width: 216px;
+      height: 216px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #131A22 0%, #0B0F14 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 42px rgba(16, 185, 129, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reticle {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+    }
+
+    .reticle.tl {
+      top: 18px;
+      left: 18px;
+      border-top: 2.5px solid #E5B84B;
+      border-left: 2.5px solid #E5B84B;
+      border-top-left-radius: 4px;
+    }
+
+    .reticle.tr {
+      top: 18px;
+      right: 18px;
+      border-top: 2.5px solid #10B981;
+      border-right: 2.5px solid #10B981;
+      border-top-right-radius: 4px;
+    }
+
+    .reticle.bl {
+      bottom: 18px;
+      left: 18px;
+      border-bottom: 2.5px solid #E5B84B;
+      border-left: 2.5px solid #E5B84B;
+      border-bottom-left-radius: 4px;
+    }
+
+    .reticle.br {
+      bottom: 18px;
+      right: 18px;
+      border-bottom: 2.5px solid #10B981;
+      border-right: 2.5px solid #10B981;
+      border-bottom-right-radius: 4px;
+    }
+
+    .monogram {
+      display: flex;
+      align-items: baseline;
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .mono-gt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 74px;
+      font-weight: 700;
+      color: #E5B84B;
+      margin-right: 4px;
+      transform: translateY(-2px);
+    }
+
+    .mono-r {
+      font-size: 92px;
+      color: #F8FAFC;
+      letter-spacing: -0.04em;
+    }
+
+    .mono-dot {
+      display: inline-block;
+      width: 18px;
+      height: 14px;
+      border-radius: 4px;
+      background: #10B981;
+      margin-left: 6px;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.7);
+    }
+
+    .emblem-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="frame"></div>
+
+    <div class="editorial-block">
+      <div class="top-group">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>WAQF × SOVEREIGN AI · OPEN-SOURCE SYSTEMS</span>
+        </div>
+
+        <div class="headline">
+          <span class="brand-base">ridlo</span><span class="brand-tld">.id</span><span class="cursor-bar"></span>
+        </div>
+
+        <div class="subheadline">
+          Agentic Systems, Sharia AI &amp; Productive Waqf.
+        </div>
+
+        <div class="proof-pills">
+          <span class="pill pill-emerald">77 GITHUB REPOS</span>
+          <span class="pill pill-gold">42 HF MODELS · DATASETS · SPACES</span>
+          <span class="pill pill-slate">RUST · GO · EDGE · ONNX</span>
+        </div>
+      </div>
+
+      <div class="footer-cmd">
+        <span class="prompt">$</span>
+        <span class="url">curl https://ridlo.id/llms.txt</span>
+      </div>
+    </div>
+
+    <div class="emblem-block">
+      <div class="squircle">
+        <div class="reticle tl"></div>
+        <div class="reticle tr"></div>
+        <div class="reticle bl"></div>
+        <div class="reticle br"></div>
+        <div class="monogram">
+          <span class="mono-gt">&gt;</span><span class="mono-r">R</span><span class="mono-dot"></span>
+        </div>
+      </div>
+      <div class="emblem-caption">BANDUNG · OPEN STACK</div>
+    </div>
+  </div>
+</body>
+</html>
